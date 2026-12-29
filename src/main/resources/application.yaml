@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: ticket-booking-microservices
+  jpa:
+    # Fail at startup if an entity and its Flyway migration disagree.
+    hibernate:
+      ddl-auto: validate
+    # No database access while rendering responses: load what you need in the service.
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc.batch_size: 50
+        order_inserts: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,modulith
+
+booking:
+  hold-duration: 10m

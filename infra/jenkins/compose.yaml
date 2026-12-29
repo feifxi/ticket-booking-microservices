@@ -1,0 +1,25 @@
+# Local Jenkins. See README.md in the project root.
+#
+# LOCAL USE ONLY: it runs as root with the Docker socket mounted, so any build can control your
+# Docker engine. Testcontainers needs that socket. The port is only reachable from this machine.
+name: ticket-booking-microservices-jenkins
+
+services:
+  jenkins:
+    build: .
+    user: root
+    ports:
+      - '127.0.0.1:8090:8080'
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?Copy .env.example to .env and set a password}
+      # Test containers run next to Jenkins, not inside it, so reach them through the host.
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../..:/repo:ro
+
+volumes:
+  jenkins-home:

@@ -1,0 +1,10 @@
+# Local development database. Spring Boot starts this for you on ./mvnw spring-boot:run
+services:
+  postgres:
+    image: 'postgres:18-alpine'
+    environment:
+      POSTGRES_DB: ticketing
+      POSTGRES_USER: ticketing
+      POSTGRES_PASSWORD: local-dev-only
+    ports:
+      - '127.0.0.1::5432'

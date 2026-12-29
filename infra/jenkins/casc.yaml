@@ -1,0 +1,38 @@
+jenkins:
+  systemMessage: "Local Jenkins for ticket-booking-microservices. Change infra/jenkins/casc.yaml, not the UI."
+  # Fine on a laptop. A real server runs builds on separate agents, never on the controller.
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "http://localhost:8090/"
+
+jobs:
+  - script: |
+      multibranchPipelineJob('ticket-booking-microservices') {
+        branchSources {
+          git {
+            id('local-repo')
+            remote('file:///repo')
+          }
+        }
+        orphanedItemStrategy {
+          discardOldItems {
+            numToKeep(5)
+          }
+        }
+        triggers {
+          periodicFolderTrigger {
+            interval('1m')
+          }
+        }
+      }
